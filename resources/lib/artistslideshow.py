@@ -522,7 +522,7 @@ class Main(xbmc.Player):
         LW.log(['checking for featured artists in ' + data])
         if self.AGRESSIVESTREAMSEARCH:
             pattern = re.compile(
-                r'(?i)(?:\b(?:ft\.?|feat\.?)\b|\s+/f\s+|(?<!\S)\[\+\](?!\S)|\s+&\s+|\s+and\s+)')
+                r'(?i)(?:\b(?:ft\.?|feat\.?)\b|\s+/f\s+|(?<!\S)\[\+\](?!\S)|\s+&\s+|\s+and\s+)|/')
         else:
             pattern = re.compile(
                 r'(?i)(?:\b(?:ft\.?|feat\.?)\b|\s+/f\s+|(?<!\S)\[\+\](?!\S))')
