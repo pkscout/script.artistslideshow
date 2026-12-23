@@ -1,16 +1,17 @@
-<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.2.1">
+<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.3.0">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="script.module.requests" version="2.22.0+matrix.1" />
 		<import addon="script.module.defusedxml" version="0.6.0+matrix.1" />
 		<import addon="script.module.future" version="0.17.1+matrix.2" />
+		<import addon="xbmc.addon" version="21.90.700"/>
 	</requires>
 	<extension library="default.py" point="xbmc.python.script">
 		<provides>executable</provides>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<news>v.4.2.1
-- Keep running between items of a player that is not gapless
+		<news>vv.4.3.0
+- refactored logic for Piers (which handles splitting artist and song in a stream)
 		</news>
 		<assets>
         	<icon>icon.png</icon>

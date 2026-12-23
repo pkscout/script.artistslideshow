@@ -570,12 +570,8 @@ class Main(xbmc.Player):
             for one_artist in artist_names_raw:
                 artist_names.extend(
                     self._get_artists(one_artist))
-        featuredartists = playing_song.split(' - ', 1)
-        if not self.AGRESSIVESTREAMSEARCH and len(featuredartists) > 1:
-            del featuredartists[1:]
-        for featuredartist in featuredartists:
-            artist_names.extend(self._get_artists(
-                featuredartist, only_featured=True))
+        artist_names.extend(self._get_artists(
+            playing_song, only_featured=True))
         return artist_names, mbids
 
     def _get_current_artists_filtered(self, artist_names, mbids):

@@ -1,3 +1,6 @@
+v.4.3.0
+- refactored logic for Piers (which handles splitting artist and song in a stream)
+
 v.4.2.1
 - Keep running between items of a player that is not gapless
 
