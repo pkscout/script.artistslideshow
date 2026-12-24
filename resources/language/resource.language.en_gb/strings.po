@@ -35,7 +35,7 @@ msgid "Storage"
 msgstr ""
 
 msgctxt "#32002"
-msgid "Images"
+msgid "Services"
 msgstr ""
 
 msgctxt "#32003"
@@ -43,7 +43,7 @@ msgid "Album Info"
 msgstr ""
 
 msgctxt "#32004"
-msgid "Artist Bio"
+msgid "Artist Info"
 msgstr ""
 
 msgctxt "#32005"
@@ -59,11 +59,11 @@ msgstr ""
 # Settings
 
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
+msgid "Download from fanart.tv"
 msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
+msgid "Download from theaudiodb.com"
 msgstr ""
 
 msgctxt "#32103"
@@ -244,6 +244,10 @@ msgstr ""
 
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
+msgstr ""
+
+msgctxt "#32148"
+msgid "Download from last.fm"
 msgstr ""
 
 # empty strings from id 32148 to 32199
