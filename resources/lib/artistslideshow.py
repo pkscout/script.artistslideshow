@@ -448,6 +448,8 @@ class Main(xbmc.Player):
         for plugin_name in self.BIOPLUGINS['names']:
             LW.log(['checking %s for bio' % plugin_name[1]])
             bio_params['donated'] = getSettingBool(plugin_name[1] + '_donated')
+            bio_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             bio, loglines = self.BIOPLUGINS['objs'][plugin_name[1]].getBio(
                 bio_params)
             LW.log(loglines)
@@ -475,6 +477,8 @@ class Main(xbmc.Player):
             LW.log(['checking %s for album info' % plugin_name[1]])
             album_params['donated'] = getSettingBool(
                 plugin_name[1] + '_donated')
+            album_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             albums, loglines = self.ALBUMPLUGINS['objs'][plugin_name[1]].getAlbumList(
                 album_params)
             LW.log(loglines)

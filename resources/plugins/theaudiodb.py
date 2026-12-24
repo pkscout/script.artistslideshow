@@ -8,37 +8,36 @@ import xbmcvfs
 from resources.lib.url import URL
 from resources.lib.fileops import readFile, writeFile, deleteFile, checkPath
 import json as _json
-try:
-    from . import theaudiodb_info as settings
-except ImportError:
-    clowncar = ''
-try:
-    clowncar = settings.clowncar
-except AttributeError:
-    clowncar = ''
 
 
 class objectConfig(object):
     def __init__(self):
-        url = 'https://www.theaudiodb.com/api/v1/json/%s/' % base64.b64decode(
-            clowncar.encode('ascii')).decode('ascii')
-        secsinweek = int(7 * 24 * 60 * 60)
-        self.ARTISTMBIDURL = url + 'artist-mb.php'
-        self.ARTISTSEARCHURL = url + 'search.php'
-        self.ARTISTTADBIDURL = url + 'artist.php'
-        self.ALBUMURL = url + 'album.php'
-        self.ALBUMSEARCHURL = url + 'searchalbum.php'
         self.ARTISTFILENAME = 'theaudiodbartistbio.nfo'
         self.ALBUMFILENAME = 'theaudiodbartistsalbums.nfo'
         self.IDFILENAME = 'theaudiodbid.nfo'
         self.CACHETIMEFILENAME = 'theaudiodbcachetime.nfo'
         self.ALBUMCACHETIMEFILENAME = 'theaudiodbalbumcachetime.nfo'
         self.HASDONATION = False
+        secsinweek = int(7 * 24 * 60 * 60)
         self.CACHEEXPIRE = {'low': int(
             1 * secsinweek), 'high': int(2 * secsinweek)}
         self.CACHEEXPIREWITHDONATION = int(secsinweek / 7)
         self.LOGLINES = []
         self.JSONURL = URL('json')
+        # API version 1 calls
+        url = 'https://www.theaudiodb.com/api/v1/json/123/'
+        self.ARTISTMBIDURL = url + 'artist-mb.php'
+        self.ARTISTSEARCHURL = url + 'search.php'
+        self.ARTISTTADBIDURL = url + 'artist.php'
+        self.ALBUMURL = url + 'album.php'
+        self.ALBUMSEARCHURL = url + 'searchalbum.php'
+        # API verion 2 calls
+        urlv2 = 'https://www.theaudiodb.com/api/v2/json/'
+        self.ARTISTMBIDURLV2 = urlv2 + 'artist_mb/'
+        self.ARTISTSEARCHURLV2 = urlv2 + 'search/artist/'
+        self.ARTISTTADBIDURLV2 = urlv2 + 'artist/'
+        self.ALBUMURLV2 = urlv2 + 'album/'
+        self.ALBUMSEARCHURL = url + 'search/album/'
 
     def provides(self):
         return ['bio', 'albums', 'images', 'mbid']
@@ -49,9 +48,8 @@ class objectConfig(object):
         url_params = {}
         albums = []
         json_data = ''
-        self._check_donation(album_params.get('donated', False))
-        url, url_params = self._determine_url(
-            album_params, '', self.ALBUMURL, self.ALBUMSEARCHURL)
+        self._check_donation(album_params.get('clientapikey', False))
+        url, url_params = self._determine_url(album_params, 'album')
         if url:
             json_data = self._get_data(
                 self.ALBUMFILEPATH, self.ALBUMCACHEFILEPATH, url, url_params)
@@ -69,9 +67,8 @@ class objectConfig(object):
         url_params = {}
         bio = ''
         json_data = ''
-        self._check_donation(bio_params.get('donated', False))
-        url, url_params = self._determine_url(
-            bio_params, self.ARTISTMBIDURL, self.ARTISTTADBIDURL, self.ARTISTSEARCHURL)
+        self._check_donation(bio_params.get('clientapikey', False))
+        url, url_params = self._determine_url(bio_params, 'bio')
         if url:
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
@@ -89,9 +86,8 @@ class objectConfig(object):
         url_params = {}
         images = []
         json_data = ''
-        self._check_donation(img_params.get('donated', False))
-        url, url_params = self._determine_url(
-            img_params, self.ARTISTMBIDURL, self.ARTISTTADBIDURL, self.ARTISTSEARCHURL)
+        self._check_donation(img_params.get('clientapikey', False))
+        url, url_params = self._determine_url(img_params, 'images')
         if url:
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
@@ -143,28 +139,35 @@ class objectConfig(object):
             self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHDONATION
             self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHDONATION
 
-    def _determine_url(self, params, mbidurl, tadbidurl, nameurl):
+    def _determine_url(self, params, url_type):
         url_params = {}
-        if mbidurl:
-            mbid = params.get('mbid', '')
-            if mbid:
-                url_params['i'] = params.get('mbid', '')
-                self.LOGLINES.append(
-                    'found mbid, using mbidurl to get information from theaudiodb')
-                return mbidurl, url_params
-        if tadbidurl:
+        clientapikey = params.get('clientapikey', '')
+        if clientapikey:
+            # use v2 API endpoing
+            return None, None
+        else:
             tadbid = self._get_audiodbid()
             if tadbid:
                 url_params['i'] = tadbid
                 self.LOGLINES.append(
                     'found tadbid, using tadbidurl to get information from theaudiodb')
-                return tadbidurl, url_params
-        if nameurl:
+                if url_type == 'album':
+                    return self.ALBUMURL, url_params
+                else:
+                    return self.ARTISTTADBIDURL, url_params
+            mbid = params.get('mbid', '')
+            if mbid and url_type != 'album':
+                url_params['i'] = params.get('mbid', '')
+                self.LOGLINES.append(
+                    'found mbid, using mbidurl to get information from theaudiodb')
+                return self.ARTISTMBIDURL, url_params
             url_params['s'] = params.get('artist', '')
             self.LOGLINES.append(
                 'no mbid or tadbid found, using artist name to get information from theaudiodb')
-            return nameurl, url_params
-        return None, None
+            if url_type == 'album':
+                return self.ALBUMSEARCHURL, url_params
+            else:
+                return self.ARTISTSEARCHURL, url_params
 
     def _get_audiodbid(self):
         audiodbid = ''
