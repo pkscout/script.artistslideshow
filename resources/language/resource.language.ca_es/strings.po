@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-12-13 19:18+0000\n"
 "Last-Translator: Xean <xeanhort007@gmail.com>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Emmagatzematge"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Imatges"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informació de l'àlbum"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biografia de l'artista"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Avançat"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Baixa imatges de fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Baixa imatges de theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,6 +243,10 @@ msgstr "Utilitza Audio Stream Monitor per a la informació de l'artista"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignora la cançó que s'està reproduint en canviar la presentació de diapositives"
+
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -492,3 +496,21 @@ msgstr "Vietnamita"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Persa"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Imatges"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biografia de l'artista"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Baixa imatges de fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Baixa imatges de theaudiodb.com"
