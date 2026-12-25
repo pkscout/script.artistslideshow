@@ -5,17 +5,17 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-06-25 20:02+0000\n"
-"Last-Translator: 3vtv <90260969+3vtv@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-25 02:10+0000\n"
+"Last-Translator: Marek Adamski <fevbew@wp.pl>\n"
 "Language-Team: Polish <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/pl_pl/>\n"
 "Language: pl_pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
@@ -36,7 +36,7 @@ msgstr "Magazyn"
 
 msgctxt "#32002"
 msgid "Services"
-msgstr ""
+msgstr "Usługi"
 
 msgctxt "#32003"
 msgid "Album Info"
@@ -44,7 +44,7 @@ msgstr "Informacje o albumie"
 
 msgctxt "#32004"
 msgid "Artist Info"
-msgstr ""
+msgstr "Informacje o wykonawcy"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -58,11 +58,11 @@ msgstr "Zaawansowane"
 # Settings
 msgctxt "#32101"
 msgid "Download from fanart.tv"
-msgstr ""
+msgstr "Pobierz z fanart.tv"
 
 msgctxt "#32102"
 msgid "Download from theaudiodb.com"
-msgstr ""
+msgstr "Pobierz z theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -246,7 +246,7 @@ msgstr "Ignoruj aktualnie odtwarzany utwór podczas zmiany pokazu slajdów"
 
 msgctxt "#32148"
 msgid "Download from last.fm"
-msgstr ""
+msgstr "Pobierz z last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
