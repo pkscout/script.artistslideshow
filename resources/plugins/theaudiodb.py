@@ -33,11 +33,10 @@ class objectConfig(object):
         self.ALBUMSEARCHURL = url + 'searchalbum.php'
         # API verion 2 calls
         urlv2 = 'https://www.theaudiodb.com/api/v2/json/'
-        self.ARTISTMBIDURLV2 = urlv2 + 'artist_mb/'
+        self.ARTISTMBIDURLV2 = urlv2 + 'lookup/artist_mb/'
         self.ARTISTSEARCHURLV2 = urlv2 + 'search/artist/'
-        self.ARTISTTADBIDURLV2 = urlv2 + 'artist/'
-        self.ALBUMURLV2 = urlv2 + 'album/'
-        self.ALBUMSEARCHURLV2 = url + 'search/album/'
+        self.ARTISTTADBIDURLV2 = urlv2 + 'lookup/artist/'
+        self.ALBUMURLV2 = urlv2 + 'list/discography/'
 
     def provides(self):
         return ['bio', 'albums', 'images', 'mbid']
@@ -54,8 +53,9 @@ class objectConfig(object):
             json_data = self._get_data(
                 self.ALBUMFILEPATH, self.ALBUMCACHEFILEPATH, url, url_params)
         if json_data:
-            rawalbums = json_data.get('album')
-            if rawalbums is not None:
+            first_key = next(iter(json_data))
+            rawalbums = json_data.get(first_key)
+            if rawalbums is not None and not isinstance(rawalbums, str):
                 for album in rawalbums:
                     albums.append((album.get('strAlbum', ''),
                                   album.get('strAlbumThumb', '')))
@@ -74,7 +74,8 @@ class objectConfig(object):
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
             self.LOGLINES.extend(['the json data is:', json_data])
         if json_data:
-            artist = json_data.get('artists')
+            first_key = next(iter(json_data))
+            artist = json_data.get(first_key)
             if artist is not None:
                 bio = artist[0].get(
                     'strBiography' + bio_params.get('lang', '').upper(), '')
@@ -92,7 +93,8 @@ class objectConfig(object):
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
         if json_data:
-            artist = json_data.get('artists')
+            first_key = next(iter(json_data))
+            artist = json_data.get(first_key)
             if artist is not None:
                 for count in range(4):
                     if count == 0:
@@ -125,7 +127,8 @@ class objectConfig(object):
             self.LOGLINES.append(
                 'musicbrainz ID found in %s file' % self.ARTISTFILEPATH)
             try:
-                return json_data.get('artists')[0].get('strMusicBrainzID', ''), self.LOGLINES
+                first_key = next(iter(json_data))
+                return json_data.get(first_key)[0].get('strMusicBrainzID', ''), self.LOGLINES
             except (TypeError, IndexError):
                 self.LOGLINES.append(
                     'error reading musicbrainz ID from ' + self.ARTISTFILEPATH)
@@ -146,8 +149,8 @@ class objectConfig(object):
         mbid = params.get('mbid', '')
         if clientapikey:
             # use v2 API endpoint
-            self.JSONURL = URL(returntype='JSON',
-                               headers={X-API-KEY: clientapikey})
+            self.JSONURL = URL(returntype='json',
+                               headers={'X-API-KEY': clientapikey})
             if tadbid:
                 self.LOGLINES.append(
                     'found tadbid, using tadbidurl to get information from theaudiodb')
@@ -162,10 +165,7 @@ class objectConfig(object):
             artist = params.get('artist', '')
             self.LOGLINES.append(
                 'no mbid or tadbid found, using artist name to get information from theaudiodb')
-            if url_type == 'album':
-                return self.ALBUMSEARCHURL + urllib.parse.quote_plus(artist), ''
-            else:
-                return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), ''
+            return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), ''
         else:
             # use v1 free API endpoint
             self.JSONURL = URL(returntype='json')
@@ -208,7 +208,8 @@ class objectConfig(object):
                         'no valid JSON data returned from theaudiodb.com, setting artist to None')
                     gotData = False
                 if gotData:
-                    artist = json_data.get('artists')
+                    first_key = next(iter(json_data))
+                    artist = json_data.get(first_key)
                 else:
                     artist = None
                 if artist is not None:
