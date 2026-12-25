@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Lager"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Billeder"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Albuminformation"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Kunstnerbiografi"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Avanceret"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Hent billeder fra fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Hent billeder fra theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -242,6 +242,10 @@ msgstr ""
 
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
+msgstr ""
+
+msgctxt "#32148"
+msgid "Download from last.fm"
 msgstr ""
 
 # empty strings from id 32145 to 32199
@@ -492,3 +496,21 @@ msgstr "Vietnamesisk"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Billeder"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Kunstnerbiografi"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Hent billeder fra fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Hent billeder fra theaudiodb.com"

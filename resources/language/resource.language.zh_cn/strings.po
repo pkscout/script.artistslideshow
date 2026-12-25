@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: wabisabi926 <wabisabi926@foxmail.com>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "存储"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "图片"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "专辑信息"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "艺人传记"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "高级"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "从 fanart.tv 下载图片"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "从 theaudiodb.com 下载图片"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,6 +243,10 @@ msgstr "使用音频流监视器获取艺术家信息"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "切换幻灯片时忽略当前正在播放的歌曲"
+
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -492,3 +496,21 @@ msgstr "越南语"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "波斯语"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "图片"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "艺人传记"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "从 fanart.tv 下载图片"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "从 theaudiodb.com 下载图片"

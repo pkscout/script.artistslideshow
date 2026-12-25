@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-06-25 20:02+0000\n"
 "Last-Translator: 3vtv <90260969+3vtv@users.noreply.github.com>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Magazyn"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Obrazy"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informacje o albumie"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biografia wykonawcy"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Zaawansowane"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Pobierz obrazy z fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Pobierz obrazy z theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,6 +243,10 @@ msgstr "Użyj Audio Stream Monitor, aby uzyskać informacje o wykonawcy"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignoruj aktualnie odtwarzany utwór podczas zmiany pokazu slajdów"
+
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -492,3 +496,21 @@ msgstr "wietnamski"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "perski"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Obrazy"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biografia wykonawcy"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Pobierz obrazy z fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Pobierz obrazy z theaudiodb.com"

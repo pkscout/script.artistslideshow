@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "저장장치"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "이미지"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "앨범 정보"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "아티스트 약력"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "고급"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "fanart.tv에서 이미지 다운로드"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "theaudiodb.com에서 이미지 다운로드"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -242,6 +242,10 @@ msgstr ""
 
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
+msgstr ""
+
+msgctxt "#32148"
+msgid "Download from last.fm"
 msgstr ""
 
 # empty strings from id 32145 to 32199
@@ -492,3 +496,21 @@ msgstr "베트남어"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "페르시아어"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "이미지"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "아티스트 약력"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "fanart.tv에서 이미지 다운로드"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "theaudiodb.com에서 이미지 다운로드"

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-08-16 23:16+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Úložiště"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Obrázky"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informace o albu"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biografie interpreta"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Pokročilé"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Stahovat obrázky z fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Stahovat obrázky z theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,6 +243,10 @@ msgstr "Použít Audio Stream Monitor pro informace o interpretovi"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Při změně prezentace ignorovat právě přehrávanou skladbu"
+
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -492,3 +496,21 @@ msgstr "vietnamština"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "perština"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Obrázky"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biografie interpreta"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Stahovat obrázky z fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Stahovat obrázky z theaudiodb.com"

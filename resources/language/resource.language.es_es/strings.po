@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: translations@kodi.tv\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-12-20 11:26+0000\n"
 "Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Almacenamiento"
 
 msgctxt "#32002"
-msgid "Images"
-msgstr "Imágenes"
+msgid "Services"
+msgstr ""
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Información Álbum"
 
 msgctxt "#32004"
-msgid "Artist Bio"
-msgstr "Biografía de Artista"
+msgid "Artist Info"
+msgstr ""
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Avanzado"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download images from fanart.tv"
-msgstr "Descargar imágenes desde fanart.tv"
+msgid "Download from fanart.tv"
+msgstr ""
 
 msgctxt "#32102"
-msgid "Download images from theaudiodb.com"
-msgstr "Descargar imágenes desde theaudiodb.com"
+msgid "Download from theaudiodb.com"
+msgstr ""
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,6 +243,10 @@ msgstr "Usar Audio Stream Monitor para la información del artista"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignorar la canción que se está reproduciendo al cambiar la presentación"
+
+msgctxt "#32148"
+msgid "Download from last.fm"
+msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -492,3 +496,21 @@ msgstr "Vietnamita"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
+
+#~ msgctxt "#32002"
+#~ msgid "Images"
+#~ msgstr "Imágenes"
+
+#~ msgctxt "#32004"
+#~ msgid "Artist Bio"
+#~ msgstr "Biografía de Artista"
+
+# empty strings from id 32007 to 32099
+# Settings
+#~ msgctxt "#32101"
+#~ msgid "Download images from fanart.tv"
+#~ msgstr "Descargar imágenes desde fanart.tv"
+
+#~ msgctxt "#32102"
+#~ msgid "Download images from theaudiodb.com"
+#~ msgstr "Descargar imágenes desde theaudiodb.com"
