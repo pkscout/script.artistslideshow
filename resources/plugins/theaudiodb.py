@@ -8,6 +8,7 @@ import xbmcvfs
 from resources.lib.url import URL
 from resources.lib.fileops import readFile, writeFile, deleteFile, checkPath
 import json as _json
+import urllib.parse
 
 
 class objectConfig(object):
@@ -23,7 +24,6 @@ class objectConfig(object):
             1 * secsinweek), 'high': int(2 * secsinweek)}
         self.CACHEEXPIREWITHDONATION = int(secsinweek / 7)
         self.LOGLINES = []
-        self.JSONURL = URL('json')
         # API version 1 calls
         url = 'https://www.theaudiodb.com/api/v1/json/123/'
         self.ARTISTMBIDURL = url + 'artist-mb.php'
@@ -37,7 +37,7 @@ class objectConfig(object):
         self.ARTISTSEARCHURLV2 = urlv2 + 'search/artist/'
         self.ARTISTTADBIDURLV2 = urlv2 + 'artist/'
         self.ALBUMURLV2 = urlv2 + 'album/'
-        self.ALBUMSEARCHURL = url + 'search/album/'
+        self.ALBUMSEARCHURLV2 = url + 'search/album/'
 
     def provides(self):
         return ['bio', 'albums', 'images', 'mbid']
@@ -142,11 +142,33 @@ class objectConfig(object):
     def _determine_url(self, params, url_type):
         url_params = {}
         clientapikey = params.get('clientapikey', '')
+        tadbid = self._get_audiodbid()
+        mbid = params.get('mbid', '')
         if clientapikey:
-            # use v2 API endpoing
-            return None, None
+            # use v2 API endpoint
+            self.JSONURL = URL(returntype='JSON',
+                               headers={X-API-KEY: clientapikey})
+            if tadbid:
+                self.LOGLINES.append(
+                    'found tadbid, using tadbidurl to get information from theaudiodb')
+                if url_type == 'album':
+                    return self.ALBUMURLV2 + tadbid, ''
+                else:
+                    return self.ARTISTTADBIDURLV2 + tadbid, ''
+            if mbid and url_type != 'album':
+                self.LOGLINES.append(
+                    'found mbid, using mbidurl to get information from theaudiodb')
+                return self.ARTISTMBIDURLV2 + mbid, ''
+            artist = params.get('artist', '')
+            self.LOGLINES.append(
+                'no mbid or tadbid found, using artist name to get information from theaudiodb')
+            if url_type == 'album':
+                return self.ALBUMSEARCHURL + urllib.parse.quote_plus(artist), ''
+            else:
+                return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), ''
         else:
-            tadbid = self._get_audiodbid()
+            # use v1 free API endpoint
+            self.JSONURL = URL(returntype='json')
             if tadbid:
                 url_params['i'] = tadbid
                 self.LOGLINES.append(
@@ -155,7 +177,6 @@ class objectConfig(object):
                     return self.ALBUMURL, url_params
                 else:
                     return self.ARTISTTADBIDURL, url_params
-            mbid = params.get('mbid', '')
             if mbid and url_type != 'album':
                 url_params['i'] = params.get('mbid', '')
                 self.LOGLINES.append(
