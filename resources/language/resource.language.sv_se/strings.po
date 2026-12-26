@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-04-24 07:16+0000\n"
+"PO-Revision-Date: 2026-12-26 13:30+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/sv_se/>\n"
 "Language: sv_se\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
@@ -36,7 +36,7 @@ msgstr "Lagring"
 
 msgctxt "#32002"
 msgid "Services"
-msgstr ""
+msgstr "Tjänster"
 
 msgctxt "#32003"
 msgid "Album Info"
@@ -58,11 +58,11 @@ msgstr "Avancerat"
 # Settings
 msgctxt "#32101"
 msgid "Download from fanart.tv"
-msgstr ""
+msgstr "Hämta från fanart.tv"
 
 msgctxt "#32102"
 msgid "Download from theaudiodb.com"
-msgstr ""
+msgstr "Hämta från theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -246,7 +246,7 @@ msgstr "Ignorera aktuellt uppspelad låt när bildspelet ändras"
 
 msgctxt "#32148"
 msgid "Download from last.fm"
-msgstr ""
+msgstr "Hämta från last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings

@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-13 19:18+0000\n"
+"PO-Revision-Date: 2026-12-26 13:30+0000\n"
 "Last-Translator: Xean <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/ca_es/>\n"
 "Language: ca_es\n"
@@ -36,7 +36,7 @@ msgstr "Emmagatzematge"
 
 msgctxt "#32002"
 msgid "Services"
-msgstr ""
+msgstr "Serveis"
 
 msgctxt "#32003"
 msgid "Album Info"
@@ -44,7 +44,7 @@ msgstr "Informació de l'àlbum"
 
 msgctxt "#32004"
 msgid "Artist Info"
-msgstr ""
+msgstr "Informació de l'artista"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -58,11 +58,11 @@ msgstr "Avançat"
 # Settings
 msgctxt "#32101"
 msgid "Download from fanart.tv"
-msgstr ""
+msgstr "Baixa de fanart.tv"
 
 msgctxt "#32102"
 msgid "Download from theaudiodb.com"
-msgstr ""
+msgstr "Baixa de theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -246,7 +246,7 @@ msgstr "Ignora la cançó que s'està reproduint en canviar la presentació de d
 
 msgctxt "#32148"
 msgid "Download from last.fm"
-msgstr ""
+msgstr "Baixa de last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
