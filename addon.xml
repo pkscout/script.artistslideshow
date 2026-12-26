@@ -1,4 +1,4 @@
-<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.3.0~beta4">
+<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.3.0~beta5">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="script.module.requests" version="2.22.0+matrix.1" />
@@ -10,8 +10,11 @@
 		<provides>executable</provides>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<news>vv.4.3.0
+		<news>v.4.3.0
 - refactored logic for Piers (which handles splitting artist and song in a stream)
+- updated TheAudioDB plugin to use free key with an option for user to provide their own API key
+- better error handling
+- logging now strips any URL parameters with 'api' or 'key' in their name
 		</news>
 		<assets>
         	<icon>icon.png</icon>
