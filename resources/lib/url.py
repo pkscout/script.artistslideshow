@@ -1,4 +1,4 @@
-# v.0.5.4
+# v.0.5.5
 
 import socket
 import requests as _requests
@@ -29,8 +29,12 @@ class URL(object):
         urldata = ''
         bad_r = False
         auth, params, thedata = self._unpack_args(kwargs)
-        params_safe = {k: v for k, v in params.items(
-        ) if 'api' not in k and 'key' not in k}
+        try:
+            params_safe = {k: v for k, v in params.items(
+            ) if 'api' not in k and 'key' not in k}
+        except AttributeError:
+            params_safe = {
+                'message': 'params passed as string, redacted just in case'}
         try:
             if urltype == "get":
                 urldata = _requests.get(
