@@ -1059,10 +1059,13 @@ class Main(xbmc.Player):
                     image_dest, self._set_image_name(file, image_dest, True))
                 success, loglines = moveFile(file_src, file_dst)
                 LW.log(loglines)
-            self._delete_folder(image_src)
-            if (src == self.LOCALARTISTPATH) and self.USEFANARTFOLDER:
-                self._delete_folder(os.path.abspath(
-                    os.path.join(image_src, os.pardir)))
+            if success:
+                self._delete_folder(image_src)
+                if (src == self.LOCALARTISTPATH) and self.USEFANARTFOLDER:
+                    self._delete_folder(os.path.abspath(
+                        os.path.join(image_src, os.pardir)))
+            else:
+                LW.log(['problem copying folder, it was not deleted.'])
             if pdialog.iscanceled():
                 pdialog.close()
                 return
@@ -1131,8 +1134,12 @@ class Main(xbmc.Player):
         else:
             current_artists = self._get_current_artists()
             cached_artists = self.ALLARTISTS
-        current_artists.sort()
-        cached_artists.sort()
+        try:
+            current_artists.sort()
+            cached_artists.sort()
+        except AttributeError:
+            current_artists = []
+            cached_artists = []
         if cached_artists != current_artists:
             return True
         else:
