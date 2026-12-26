@@ -155,17 +155,17 @@ class objectConfig(object):
                 self.LOGLINES.append(
                     'found tadbid, using tadbidurl to get information from theaudiodb')
                 if url_type == 'album':
-                    return self.ALBUMURLV2 + tadbid, ''
+                    return self.ALBUMURLV2 + tadbid, {}
                 else:
-                    return self.ARTISTTADBIDURLV2 + tadbid, ''
+                    return self.ARTISTTADBIDURLV2 + tadbid, {}
             if mbid and url_type != 'album':
                 self.LOGLINES.append(
                     'found mbid, using mbidurl to get information from theaudiodb')
-                return self.ARTISTMBIDURLV2 + mbid, ''
+                return self.ARTISTMBIDURLV2 + mbid, {}
             artist = params.get('artist', '')
             self.LOGLINES.append(
                 'no mbid or tadbid found, using artist name to get information from theaudiodb')
-            return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), ''
+            return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), {}
         else:
             # use v1 free API endpoint
             self.JSONURL = URL(returntype='json')
