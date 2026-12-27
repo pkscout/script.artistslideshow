@@ -1,4 +1,4 @@
-<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.2.2">
+<addon id="script.artistslideshow" name="Artist Slideshow" provider-name="pkscout,ronie" version="4.2.3">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="script.module.requests" version="2.22.0+matrix.1" />
@@ -9,8 +9,11 @@
 		<provides>executable</provides>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<news>v.4.2.2
-- switched TheAudioDB plugin to use free api key
+		<news>v.4.2.3
+- updated TheAudioDB plugin to use free key with an option for user to provide their own API key
+- updated Last.fm plugin with option for user to provide their own API key
+- better error handling
+- logging now strips any URL parameters with 'api' or 'key' in their name
 		</news>
 		<assets>
         	<icon>icon.png</icon>
