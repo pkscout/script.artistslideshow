@@ -302,10 +302,6 @@ msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
 msgstr ""
 
-msgctxt "#32305"
-msgid "No artist directories found."
-msgstr ""
-
 msgctxt "#32306"
 msgid "Image move complete. You may now change the Artist Slideshow storage location to Kodi artist information folder."
 msgstr ""
