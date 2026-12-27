@@ -4,7 +4,6 @@ v.4.2.3
 - better error handling
 - logging now strips any URL parameters with 'api' or 'key' in their name
 
-
 v.4.2.2
 - switched TheAudioDB plugin to use free api key
 
