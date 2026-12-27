@@ -1,4 +1,4 @@
-# v.0.5.4
+# v.0.5.5
 
 import socket
 import requests as _requests
@@ -30,6 +30,12 @@ class URL(object):
         bad_r = False
         auth, params, thedata = self._unpack_args(kwargs)
         try:
+            params_safe = {k: v for k, v in params.items(
+            ) if 'api' not in k and 'key' not in k}
+        except AttributeError:
+            params_safe = {
+                'message': 'params passed as string, redacted just in case'}
+        try:
             if urltype == "get":
                 urldata = _requests.get(
                     theurl, auth=auth, params=params, headers=self.HEADERS, timeout=self.TIMEOUT)
@@ -43,12 +49,13 @@ class URL(object):
                 urldata = _requests.delete(
                     theurl, auth=auth, params=params, data=thedata, headers=self.HEADERS, timeout=self.TIMEOUT)
             try:
-                loglines.append("the url is: " + urldata.url)
+                loglines.append("the url is: " + theurl)
             except AttributeError:
                 loglines.append(
                     "invalid response object returned from request")
-            loglines.append('the params are: ')
-            loglines.append(params)
+            loglines.append(
+                'the params (not including API or client keys) are: ')
+            loglines.append(params_safe)
             loglines.append('the data are: ')
             loglines.append(thedata)
             urldata.raise_for_status()

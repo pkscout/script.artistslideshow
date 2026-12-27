@@ -447,7 +447,8 @@ class Main(xbmc.Player):
             pass
         for plugin_name in self.BIOPLUGINS['names']:
             LW.log(['checking %s for bio' % plugin_name[1]])
-            bio_params['donated'] = getSettingBool(plugin_name[1] + '_donated')
+            bio_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             bio, loglines = self.BIOPLUGINS['objs'][plugin_name[1]].getBio(
                 bio_params)
             LW.log(loglines)
@@ -473,8 +474,8 @@ class Main(xbmc.Player):
             pass
         for plugin_name in self.ALBUMPLUGINS['names']:
             LW.log(['checking %s for album info' % plugin_name[1]])
-            album_params['donated'] = getSettingBool(
-                plugin_name[1] + '_donated')
+            album_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             albums, loglines = self.ALBUMPLUGINS['objs'][plugin_name[1]].getAlbumList(
                 album_params)
             LW.log(loglines)
@@ -500,6 +501,8 @@ class Main(xbmc.Player):
             pass
         for plugin_name in self.SIMILARPLUGINS['names']:
             LW.log(['checking %s for similar artist info' % plugin_name[1]])
+            similar_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             similar_artists, loglines = self.SIMILARPLUGINS['objs'][plugin_name[1]].getSimilarArtists(
                 similar_params)
             LW.log(loglines)
@@ -727,8 +730,6 @@ class Main(xbmc.Player):
             image_params['getall'] = getSettingBool(plugin_name[1] + '_all')
             image_params['clientapikey'] = getSettingString(
                 plugin_name[1] + '_clientapikey')
-            image_params['donated'] = getSettingBool(
-                plugin_name[1] + '_donated')
             image_list, loglines = self.IMAGEPLUGINS['objs'][plugin_name[1]].getImageList(
                 image_params)
             LW.log(loglines)
@@ -762,6 +763,8 @@ class Main(xbmc.Player):
         mbid_params['infodir'] = self.INFODIR
         for plugin_name in self.MBIDPLUGINS['names']:
             LW.log(['checking %s for mbid' % plugin_name[1]])
+            mbid_params['clientapikey'] = getSettingString(
+                plugin_name[1] + '_clientapikey')
             mbid, loglines = self.MBIDPLUGINS['objs'][plugin_name[1]].getMBID(
                 mbid_params)
             LW.log(loglines)
@@ -1055,10 +1058,13 @@ class Main(xbmc.Player):
                     image_dest, self._set_image_name(file, image_dest, True))
                 success, loglines = moveFile(file_src, file_dst)
                 LW.log(loglines)
-            self._delete_folder(image_src)
-            if (src == self.LOCALARTISTPATH) and self.USEFANARTFOLDER:
-                self._delete_folder(os.path.abspath(
-                    os.path.join(image_src, os.pardir)))
+            if success:
+                self._delete_folder(image_src)
+                if (src == self.LOCALARTISTPATH) and self.USEFANARTFOLDER:
+                    self._delete_folder(os.path.abspath(
+                        os.path.join(image_src, os.pardir)))
+            else:
+                LW.log(['problem copying folder, it was not deleted.'])
             if pdialog.iscanceled():
                 pdialog.close()
                 return
@@ -1127,8 +1133,12 @@ class Main(xbmc.Player):
         else:
             current_artists = self._get_current_artists()
             cached_artists = self.ALLARTISTS
-        current_artists.sort()
-        cached_artists.sort()
+        try:
+            current_artists.sort()
+            cached_artists.sort()
+        except AttributeError:
+            current_artists = []
+            cached_artists = []
         if cached_artists != current_artists:
             return True
         else:
