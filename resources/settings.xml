@@ -218,26 +218,6 @@
 						<heading>32113</heading>
 					</control>
 				</setting>
-				<setting id="localstorageonly" type="boolean" label="depreciated setting 1" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition on="property" name="InfoBool">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
-				<setting id="localinfostorage" type="boolean" label="depreciated setting 2" help="">
-					<level>0</level>
-					<default>false</default>
-					<dependencies>
-						<dependency type="visible">
-							<condition on="property" name="InfoBool">false</condition>
-						</dependency>
-					</dependencies>
-					<control type="toggle"/>
-				</setting>
 			</group>
 		</category>
 		<category id="services" label="32002" help="">
