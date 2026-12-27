@@ -1052,12 +1052,14 @@ class Main(xbmc.Player):
             LW.log(['moving images from %s to %s' % (image_src, image_dest)])
             files = self._get_file_list(image_src)
             self.FANARTNUMBER = False
+            success = True
             for file in files:
                 file_src = os.path.join(image_src, file)
                 file_dst = os.path.join(
                     image_dest, self._set_image_name(file, image_dest, True))
-                success, loglines = moveFile(file_src, file_dst)
+                moved, loglines = moveFile(file_src, file_dst)
                 LW.log(loglines)
+                success = success and moved
             if success:
                 self._delete_folder(image_src)
                 if (src == self.LOCALARTISTPATH) and self.USEFANARTFOLDER:
