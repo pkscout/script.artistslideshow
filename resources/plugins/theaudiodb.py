@@ -1,6 +1,5 @@
 # v.0.4.0
 
-import base64
 import os
 import time
 import random
@@ -18,11 +17,11 @@ class objectConfig(object):
         self.IDFILENAME = 'theaudiodbid.nfo'
         self.CACHETIMEFILENAME = 'theaudiodbcachetime.nfo'
         self.ALBUMCACHETIMEFILENAME = 'theaudiodbalbumcachetime.nfo'
-        self.HASDONATION = False
+        self.HASCLIENTKEY = False
         secsinweek = int(7 * 24 * 60 * 60)
         self.CACHEEXPIRE = {'low': int(
             1 * secsinweek), 'high': int(2 * secsinweek)}
-        self.CACHEEXPIREWITHDONATION = int(secsinweek / 7)
+        self.CACHEEXPIREWITHCLIENTKEY = int(secsinweek / 7)
         self.LOGLINES = []
         # API version 1 calls
         url = 'https://www.theaudiodb.com/api/v1/json/123/'
@@ -47,7 +46,7 @@ class objectConfig(object):
         url_params = {}
         albums = []
         json_data = ''
-        self._check_donation(album_params.get('clientapikey', False))
+        self._check_clientkey(album_params.get('clientapikey', False))
         url, url_params = self._determine_url(album_params, 'album')
         if url:
             json_data = self._get_data(
@@ -67,7 +66,7 @@ class objectConfig(object):
         url_params = {}
         bio = ''
         json_data = ''
-        self._check_donation(bio_params.get('clientapikey', False))
+        self._check_clientkey(bio_params.get('clientapikey', False))
         url, url_params = self._determine_url(bio_params, 'bio')
         if url:
             json_data = self._get_data(
@@ -87,7 +86,7 @@ class objectConfig(object):
         url_params = {}
         images = []
         json_data = ''
-        self._check_donation(img_params.get('clientapikey', False))
+        self._check_clientkey(img_params.get('clientapikey', False))
         url, url_params = self._determine_url(img_params, 'images')
         if url:
             json_data = self._get_data(
@@ -136,11 +135,12 @@ class objectConfig(object):
         else:
             return '', self.LOGLINES
 
-    def _check_donation(self, donation):
-        if donation:
-            self.HASDONATION = True
-            self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHDONATION
-            self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHDONATION
+    def _check_clientkey(self, clientkey):
+        if clientkey:
+            self.LOGLINES.append('user client key detected for TheAudioDB')
+            self.HASCLIENTKEY = True
+            self.CACHEEXPIRE['low'] = self.CACHEEXPIREWITHCLIENTKEY
+            self.CACHEEXPIRE['high'] = self.CACHEEXPIREWITHCLIENTKEY
 
     def _determine_url(self, params, url_type):
         url_params = {}
@@ -165,7 +165,7 @@ class objectConfig(object):
             artist = params.get('artist', '')
             self.LOGLINES.append(
                 'no mbid or tadbid found, using artist name to get information from theaudiodb')
-            return self.ARTISTSEARCHURL + urllib.parse.quote_plus(artist), {}
+            return self.ARTISTSEARCHURLV2 + urllib.parse.quote(artist), {}
         else:
             # use v1 free API endpoint
             self.JSONURL = URL(returntype='json')
@@ -239,7 +239,11 @@ class objectConfig(object):
             cachetime = int(rawdata)
         except ValueError:
             cachetime = 0
-        return cachetime
+        # this is to honor client key cache time immediately instead of after old cache expires
+        if self.HASCLIENTKEY and cachetime > self.CACHEEXPIREWITHCLIENTKEY:
+            return self.CACHEEXPIREWITHCLIENTKEY
+        else:
+            return cachetime
 
     def _get_data(self, filepath, cachefilepath, url, url_params):
         json_data = None
