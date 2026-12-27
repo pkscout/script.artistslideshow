@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: XBMC Addons\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-25 13:20+0000\n"
+"PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: wabisabi926 <wabisabi926@foxmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/zh_Hans/>\n"
 "Language: zh_cn\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2\n"
+"X-Generator: Weblate 5.17\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "存储"
 
 msgctxt "#32002"
-msgid "Services"
-msgstr "服务"
+msgid "Images"
+msgstr "图片"
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "专辑信息"
 
 msgctxt "#32004"
-msgid "Artist Info"
-msgstr "艺术家信息"
+msgid "Artist Bio"
+msgstr "艺人传记"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "高级"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download from fanart.tv"
-msgstr "从 fanart.tv 下载"
+msgid "Download images from fanart.tv"
+msgstr "从 fanart.tv 下载图片"
 
 msgctxt "#32102"
-msgid "Download from theaudiodb.com"
-msgstr "从 theaudiodb.com 下载"
+msgid "Download images from theaudiodb.com"
+msgstr "从 theaudiodb.com 下载图片"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,10 +243,6 @@ msgstr "使用音频流监视器获取艺术家信息"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "切换幻灯片时忽略当前正在播放的歌曲"
-
-msgctxt "#32148"
-msgid "Download from last.fm"
-msgstr "从 last.fm 下载"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -496,21 +492,3 @@ msgstr "越南语"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "波斯语"
-
-#~ msgctxt "#32002"
-#~ msgid "Images"
-#~ msgstr "图片"
-
-#~ msgctxt "#32004"
-#~ msgid "Artist Bio"
-#~ msgstr "艺人传记"
-
-# empty strings from id 32007 to 32099
-# Settings
-#~ msgctxt "#32101"
-#~ msgid "Download images from fanart.tv"
-#~ msgstr "从 fanart.tv 下载图片"
-
-#~ msgctxt "#32102"
-#~ msgid "Download images from theaudiodb.com"
-#~ msgstr "从 theaudiodb.com 下载图片"

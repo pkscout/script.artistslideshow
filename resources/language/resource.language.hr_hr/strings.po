@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Pohrana"
 
 msgctxt "#32002"
-msgid "Services"
-msgstr ""
+msgid "Images"
+msgstr "Slike"
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informacije albuma"
 
 msgctxt "#32004"
-msgid "Artist Info"
-msgstr ""
+msgid "Artist Bio"
+msgstr "Životopis izvođača"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Napredno"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download from fanart.tv"
-msgstr ""
+msgid "Download images from fanart.tv"
+msgstr "Preuzmi slike s fanart.tv"
 
 msgctxt "#32102"
-msgid "Download from theaudiodb.com"
-msgstr ""
+msgid "Download images from theaudiodb.com"
+msgstr "Preuzmi slike s theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -242,10 +242,6 @@ msgstr ""
 
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
-msgstr ""
-
-msgctxt "#32148"
-msgid "Download from last.fm"
 msgstr ""
 
 # empty strings from id 32145 to 32199
@@ -496,21 +492,3 @@ msgstr "Vijetnamski"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
-
-#~ msgctxt "#32002"
-#~ msgid "Images"
-#~ msgstr "Slike"
-
-#~ msgctxt "#32004"
-#~ msgid "Artist Bio"
-#~ msgstr "Životopis izvođača"
-
-# empty strings from id 32007 to 32099
-# Settings
-#~ msgctxt "#32101"
-#~ msgid "Download images from fanart.tv"
-#~ msgstr "Preuzmi slike s fanart.tv"
-
-#~ msgctxt "#32102"
-#~ msgid "Download images from theaudiodb.com"
-#~ msgstr "Preuzmi slike s theaudiodb.com"

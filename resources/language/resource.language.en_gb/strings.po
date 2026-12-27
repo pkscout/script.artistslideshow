@@ -46,10 +46,6 @@ msgctxt "#32004"
 msgid "Artist Info"
 msgstr ""
 
-msgctxt "#32005"
-msgid "Similar Artists"
-msgstr ""
-
 msgctxt "#32006"
 msgid "Advanced"
 msgstr ""
@@ -92,10 +88,6 @@ msgstr ""
 
 msgctxt "#32109"
 msgid "Client API key"
-msgstr ""
-
-msgctxt "#32110"
-msgid "I donate to this service"
 msgstr ""
 
 msgctxt "#32111"
@@ -300,10 +292,6 @@ msgstr ""
 
 msgctxt "#32304"
 msgid "Moving and renaming images from addon_data folder..."
-msgstr ""
-
-msgctxt "#32305"
-msgid "No artist directories found."
 msgstr ""
 
 msgctxt "#32306"

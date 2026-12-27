@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-05-16 18:16+0000\n"
 "Last-Translator: skypichat <skypichat@hotmail.fr>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Stockage"
 
 msgctxt "#32002"
-msgid "Services"
-msgstr ""
+msgid "Images"
+msgstr "Images"
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informations de l'album"
 
 msgctxt "#32004"
-msgid "Artist Info"
-msgstr ""
+msgid "Artist Bio"
+msgstr "Biographie de l'artiste"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Avancé"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download from fanart.tv"
-msgstr ""
+msgid "Download images from fanart.tv"
+msgstr "Télécharger les images depuis fanart.tv"
 
 msgctxt "#32102"
-msgid "Download from theaudiodb.com"
-msgstr ""
+msgid "Download images from theaudiodb.com"
+msgstr "Télécharger les images depuis theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,10 +243,6 @@ msgstr "Utilisez Audio Stream Monitor pour les informations sur l'artiste"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignorer la chanson en cours de lecture lors du changement de diaporama"
-
-msgctxt "#32148"
-msgid "Download from last.fm"
-msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -496,21 +492,3 @@ msgstr "Vietnamien"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
-
-#~ msgctxt "#32002"
-#~ msgid "Images"
-#~ msgstr "Images"
-
-#~ msgctxt "#32004"
-#~ msgid "Artist Bio"
-#~ msgstr "Biographie de l'artiste"
-
-# empty strings from id 32007 to 32099
-# Settings
-#~ msgctxt "#32101"
-#~ msgid "Download images from fanart.tv"
-#~ msgstr "Télécharger les images depuis fanart.tv"
-
-#~ msgctxt "#32102"
-#~ msgid "Download images from theaudiodb.com"
-#~ msgstr "Télécharger les images depuis theaudiodb.com"

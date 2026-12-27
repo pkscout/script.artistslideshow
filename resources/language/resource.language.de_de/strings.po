@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: Kai Sommerfeld <ksooo@users.noreply.kodi.weblate.cloud>\n"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Speicherplatz"
 
 msgctxt "#32002"
-msgid "Services"
-msgstr ""
+msgid "Images"
+msgstr "Bilder"
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Albuminformationen"
 
 msgctxt "#32004"
-msgid "Artist Info"
-msgstr ""
+msgid "Artist Bio"
+msgstr "Interpretenbiografien"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Erweitert"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download from fanart.tv"
-msgstr ""
+msgid "Download images from fanart.tv"
+msgstr "Bilder von fanart.tv herunterladen"
 
 msgctxt "#32102"
-msgid "Download from theaudiodb.com"
-msgstr ""
+msgid "Download images from theaudiodb.com"
+msgstr "Bilder von theaudiodb.com herunterladen"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,10 +243,6 @@ msgstr "Audiostreammonitor für Interpreteninformationen verwenden"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Aktuell wiedergegebenen Titel während Änderung der Diashow ignorieren"
-
-msgctxt "#32148"
-msgid "Download from last.fm"
-msgstr ""
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -496,21 +492,3 @@ msgstr "Vietnamesisch"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Farsi"
-
-#~ msgctxt "#32002"
-#~ msgid "Images"
-#~ msgstr "Bilder"
-
-#~ msgctxt "#32004"
-#~ msgid "Artist Bio"
-#~ msgstr "Interpretenbiografien"
-
-# empty strings from id 32007 to 32099
-# Settings
-#~ msgctxt "#32101"
-#~ msgid "Download images from fanart.tv"
-#~ msgstr "Bilder von fanart.tv herunterladen"
-
-#~ msgctxt "#32102"
-#~ msgid "Download images from theaudiodb.com"
-#~ msgstr "Bilder von theaudiodb.com herunterladen"

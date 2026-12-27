@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: XBMC Addons\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-25 13:20+0000\n"
+"PO-Revision-Date: 2026-04-17 23:13+0000\n"
 "Last-Translator: Massimo Pissarello <mapi68@gmail.com>\n"
 "Language-Team: Italian <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/it_it/>\n"
 "Language: it_it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2\n"
+"X-Generator: Weblate 5.17\n"
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
@@ -35,16 +35,16 @@ msgid "Storage"
 msgstr "Spazio di archiviazione"
 
 msgctxt "#32002"
-msgid "Services"
-msgstr "Servizi"
+msgid "Images"
+msgstr "Immagini"
 
 msgctxt "#32003"
 msgid "Album Info"
 msgstr "Informazioni album"
 
 msgctxt "#32004"
-msgid "Artist Info"
-msgstr "Informazioni artista"
+msgid "Artist Bio"
+msgstr "Biografia artista"
 
 msgctxt "#32005"
 msgid "Similar Artists"
@@ -57,12 +57,12 @@ msgstr "Avanzate"
 # empty strings from id 32007 to 32099
 # Settings
 msgctxt "#32101"
-msgid "Download from fanart.tv"
-msgstr "Scarica da fanart.tv"
+msgid "Download images from fanart.tv"
+msgstr "Scarica immagini da fanart.tv"
 
 msgctxt "#32102"
-msgid "Download from theaudiodb.com"
-msgstr "Scarica da theaudiodb.com"
+msgid "Download images from theaudiodb.com"
+msgstr "Scarica immagini da theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -243,10 +243,6 @@ msgstr "Usa Audio Stream Monitor per informazioni sull'artista"
 msgctxt "#32147"
 msgid "Ignore currently playing song when changing slideshow"
 msgstr "Ignora il brano attualmente in riproduzione quando cambi la presentazione"
-
-msgctxt "#32148"
-msgid "Download from last.fm"
-msgstr "Scarica da last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
@@ -496,21 +492,3 @@ msgstr "Vietnamita"
 msgctxt "#32947"
 msgid "Farsi"
 msgstr "Persiano"
-
-#~ msgctxt "#32002"
-#~ msgid "Images"
-#~ msgstr "Immagini"
-
-#~ msgctxt "#32004"
-#~ msgid "Artist Bio"
-#~ msgstr "Biografia artista"
-
-# empty strings from id 32007 to 32099
-# Settings
-#~ msgctxt "#32101"
-#~ msgid "Download images from fanart.tv"
-#~ msgstr "Scarica immagini da fanart.tv"
-
-#~ msgctxt "#32102"
-#~ msgid "Download images from theaudiodb.com"
-#~ msgstr "Scarica immagini da theaudiodb.com"
