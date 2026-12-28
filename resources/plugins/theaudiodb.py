@@ -51,7 +51,7 @@ class objectConfig(object):
         if url:
             json_data = self._get_data(
                 self.ALBUMFILEPATH, self.ALBUMCACHEFILEPATH, url, url_params)
-        if json_data:
+        if json_data and not json_data.get('Message', False):
             first_key = next(iter(json_data))
             rawalbums = json_data.get(first_key)
             if rawalbums is not None and not isinstance(rawalbums, str):
@@ -72,11 +72,11 @@ class objectConfig(object):
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
             self.LOGLINES.extend(['the json data is:', json_data])
-        if json_data:
+        if json_data and not json_data.get('Message', False):
             first_key = next(iter(json_data))
-            artist = json_data.get(first_key)
+            artist = json_data.get(first_key)[0]
             if artist is not None:
-                bio = artist[0].get(
+                bio = artist.get(
                     'strBiography' + bio_params.get('lang', '').upper(), '')
         return bio, self.LOGLINES
 
@@ -91,20 +91,20 @@ class objectConfig(object):
         if url:
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
-        if json_data:
+        if json_data and not json_data.get('Message', False):
             first_key = next(iter(json_data))
-            artist = json_data.get(first_key)
+            artist = json_data.get(first_key)[0]
             if artist is not None:
                 for count in range(4):
                     if count == 0:
                         num = ''
                     else:
                         num = str(count + 1)
-                    image = artist[0].get('strArtistFanart' + num, '')
+                    image = artist.get('strArtistFanart' + num, '')
                     if image:
                         images.append(image)
                 if img_params.get('getall', False):
-                    image = artist[0].get('strArtistThumb')
+                    image = artist.get('strArtistThumb')
                     if image:
                         images.append(image)
         return images, self.LOGLINES
@@ -127,8 +127,9 @@ class objectConfig(object):
                 'musicbrainz ID found in %s file' % self.ARTISTFILEPATH)
             try:
                 first_key = next(iter(json_data))
-                return json_data.get(first_key)[0].get('strMusicBrainzID', ''), self.LOGLINES
-            except (TypeError, IndexError):
+                artist = json_data.get(first_key)[0]
+                return artist.get('strMusicBrainzID', ''), self.LOGLINES
+            except (TypeError, IndexError, AttributeError):
                 self.LOGLINES.append(
                     'error reading musicbrainz ID from ' + self.ARTISTFILEPATH)
                 return '', self.LOGLINES
@@ -207,14 +208,14 @@ class objectConfig(object):
                     self.LOGLINES.append(
                         'no valid JSON data returned from theaudiodb.com, setting artist to None')
                     gotData = False
-                if gotData:
+                if gotData and not json_data.get('Message', False):
                     first_key = next(iter(json_data))
-                    artist = json_data.get(first_key)
+                    artist = json_data.get(first_key)[0]
                 else:
                     artist = None
                 if artist is not None:
                     if len(artist) > 0:
-                        audiodbid = artist[0].get('idArtist', '')
+                        audiodbid = artist.get('idArtist', '')
                 if audiodbid:
                     success, wloglines = writeFile(audiodbid, self.IDFILEPATH)
                     self.LOGLINES.extend(wloglines)
