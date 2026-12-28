@@ -51,7 +51,7 @@ class objectConfig(object):
         if url:
             json_data = self._get_data(
                 self.ALBUMFILEPATH, self.ALBUMCACHEFILEPATH, url, url_params)
-        if json_data and not json_data.get('Message', False):
+        if json_data:
             first_key = next(iter(json_data))
             rawalbums = json_data.get(first_key)
             if rawalbums is not None and not isinstance(rawalbums, str):
@@ -72,9 +72,8 @@ class objectConfig(object):
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
             self.LOGLINES.extend(['the json data is:', json_data])
-        if json_data and not json_data.get('Message', False):
-            first_key = next(iter(json_data))
-            artist = json_data.get(first_key)[0]
+        if json_data:
+            artist = self._first_artist(json_data)
             if artist is not None:
                 bio = artist.get(
                     'strBiography' + bio_params.get('lang', '').upper(), '')
@@ -91,9 +90,8 @@ class objectConfig(object):
         if url:
             json_data = self._get_data(
                 self.ARTISTFILEPATH, self.CACHEFILEPATH, url, url_params)
-        if json_data and not json_data.get('Message', False):
-            first_key = next(iter(json_data))
-            artist = json_data.get(first_key)[0]
+        if json_data:
+            artist = self._first_artist(json_data)
             if artist is not None:
                 for count in range(4):
                     if count == 0:
@@ -126,15 +124,21 @@ class objectConfig(object):
             self.LOGLINES.append(
                 'musicbrainz ID found in %s file' % self.ARTISTFILEPATH)
             try:
-                first_key = next(iter(json_data))
-                artist = json_data.get(first_key)[0]
+                artist = self._first_artist(json_data)
                 return artist.get('strMusicBrainzID', ''), self.LOGLINES
-            except (TypeError, IndexError, AttributeError):
+            except (TypeError, IndexError):
                 self.LOGLINES.append(
                     'error reading musicbrainz ID from ' + self.ARTISTFILEPATH)
                 return '', self.LOGLINES
         else:
             return '', self.LOGLINES
+
+    def _first_artist(self, json_data):
+        if isinstance(json_data, dict) and json_data:
+            artists = next(iter(json_data.values()))
+            if isinstance(artists, list) and artists:
+                return artists[0]
+        return {}
 
     def _check_clientkey(self, clientkey):
         if clientkey:
@@ -208,9 +212,8 @@ class objectConfig(object):
                     self.LOGLINES.append(
                         'no valid JSON data returned from theaudiodb.com, setting artist to None')
                     gotData = False
-                if gotData and not json_data.get('Message', False):
-                    first_key = next(iter(json_data))
-                    artist = json_data.get(first_key)[0]
+                if gotData:
+                    artist = self._first_artist(json_data)
                 else:
                     artist = None
                 if artist is not None:
