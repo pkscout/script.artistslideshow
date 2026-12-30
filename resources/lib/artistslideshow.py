@@ -524,7 +524,7 @@ class Main(xbmc.Player):
     def _get_artists(self, data, only_featured=False):
         LW.log(['checking for featured artists in ' + data])
         pattern = re.compile(
-            r'(?i)(?:\b(?:ft\.?|feat\.?)\b|\s+/f\s+|(?<!\S)\[\+\](?!\S))')
+            r'(?i)(?:\s*\b(?:ft|feat)\.?\s*|\s+/f\s+|(?<!\S)\[\+\](?!\S))')
         raw_artists = pattern.split(data)
         artists = []
         for artist in raw_artists:
@@ -804,7 +804,11 @@ class Main(xbmc.Player):
     def _get_plugin_settings(self, service_name, module):
         if module == 'local':
             return True, 0
-        return getSettingBool(service_name + module), getSettingInt(service_name + 'priority_' + module, default=10)
+        active = getSettingBool(module) and getSettingBool(
+            service_name + module)
+        priority = getSettingInt(
+            service_name + 'priority_' + module, default=10)
+        return active, priority
 
     def _get_plugins(self):
         LW.log(['loading plugins'])
@@ -1129,12 +1133,10 @@ class Main(xbmc.Player):
             return True
         if self.USEOVERRIDE:
             return False
-        current_artists = self._get_infolabel(self.EXTERNALCALL)
-        if current_artists:
-            cached_artists = self.EXTERNALCALLSTATUS
-        else:
+        current_artists = self._get_infolabel(self.SKININFO['artist'])
+        if not current_artists:
             current_artists = self._get_current_artists()
-            cached_artists = self.ALLARTISTS
+        cached_artists = self.ALLARTISTS
         try:
             current_artists.sort()
             cached_artists.sort()
