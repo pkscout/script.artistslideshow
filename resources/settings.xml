@@ -267,7 +267,7 @@
 					<default>false</default>
 					<control type="toggle"/>
 				</setting>
-				<setting id="theaudiodb_clientapikey" type="string" label="32109" parent="fanarttv" help="">
+				<setting id="theaudiodb_clientapikey" type="string" label="32109" parent="theaudiodb" help="">
 					<level>0</level>
 					<default/>
 					<constraints>
@@ -297,7 +297,7 @@
 					<default>false</default>
 					<control type="toggle"/>
 				</setting>
-				<setting id="lastfm_clientapikey" type="string" label="32109" parent="fanarttv" help="">
+				<setting id="lastfm_clientapikey" type="string" label="32109" parent="lastfm" help="">
 					<level>0</level>
 					<default/>
 					<constraints>
@@ -394,6 +394,11 @@
 				<setting id="ab_theaudiodb" type="boolean" label="32105" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ab_priority_theaudiodb" type="integer" label="32124" parent="ab_theaudiodb" help="">
@@ -407,6 +412,7 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ab_theaudiodb">true</condition>
+							<condition operator="is" setting="theaudiodb">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
@@ -416,6 +422,11 @@
 				<setting id="ab_lastfm" type="boolean" label="32106" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ab_priority_lastfm" type="integer" label="32124" parent="ab_lastfm" help="">
@@ -429,6 +440,7 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ab_lastfm">true</condition>
+							<condition operator="is" setting="lastfm">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
@@ -438,6 +450,11 @@
 				<setting id="sa_lastfm" type="boolean" label="32107" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="sa_priority_lastfm" type="integer" label="32124" parent="sa_lastfm" help="">
@@ -450,6 +467,7 @@
 					</constraints>
 					<dependencies>
 						<dependency type="visible">
+						    <condition operator="is" setting="lastfm">true</condition>
 							<condition operator="is" setting="sa_lastfm">true</condition>
 						</dependency>
 					</dependencies>
@@ -474,6 +492,11 @@
 				<setting id="ai_theaudiodb" type="boolean" label="32103" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="theaudiodb">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ai_priority_theaudiodb" type="integer" label="32124" parent="ai_theaudiodb" help="">
@@ -487,6 +510,7 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ai_theaudiodb">true</condition>
+							<condition operator="is" setting="theaudiodb">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
@@ -496,6 +520,11 @@
 				<setting id="ai_lastfm" type="boolean" label="32104" help="">
 					<level>0</level>
 					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition operator="is" setting="lastfm">true</condition>
+						</dependency>
+					</dependencies>
 					<control type="toggle"/>
 				</setting>
 				<setting id="ai_priority_lastfm" type="integer" label="32124" parent="ai_lastfm" help="">
@@ -509,6 +538,7 @@
 					<dependencies>
 						<dependency type="visible">
 							<condition operator="is" setting="ai_lastfm">true</condition>
+							<condition operator="is" setting="lastfm">true</condition>
 						</dependency>
 					</dependencies>
 					<control type="slider" format="integer">
