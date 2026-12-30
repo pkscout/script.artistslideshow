@@ -168,9 +168,12 @@ class objectConfig(object):
                     'found mbid, using mbidurl to get information from theaudiodb')
                 return self.ARTISTMBIDURLV2 + mbid, {}
             artist = params.get('artist', '')
-            self.LOGLINES.append(
-                'no mbid or tadbid found, using artist name to get information from theaudiodb')
-            return self.ARTISTSEARCHURLV2 + urllib.parse.quote(artist), {}
+            if artist:
+                self.LOGLINES.append(
+                    'no mbid or tadbid found, using artist name to get information from theaudiodb')
+                return self.ARTISTSEARCHURLV2 + urllib.parse.quote(artist), {}
+            else:
+                return '', {}
         else:
             # use v1 free API endpoint
             self.JSONURL = URL(returntype='json')
