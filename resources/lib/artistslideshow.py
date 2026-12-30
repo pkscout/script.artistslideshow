@@ -1129,12 +1129,10 @@ class Main(xbmc.Player):
             return True
         if self.USEOVERRIDE:
             return False
-        current_artists = self._get_infolabel(self.EXTERNALCALL)
-        if current_artists:
-            cached_artists = self.EXTERNALCALLSTATUS
-        else:
+        current_artists = self._get_infolabel(self.SKININFO['artist'])
+        if not current_artists:
             current_artists = self._get_current_artists()
-            cached_artists = self.ALLARTISTS
+        cached_artists = self.ALLARTISTS
         try:
             current_artists.sort()
             cached_artists.sort()
