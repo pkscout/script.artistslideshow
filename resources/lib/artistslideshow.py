@@ -804,7 +804,11 @@ class Main(xbmc.Player):
     def _get_plugin_settings(self, service_name, module):
         if module == 'local':
             return True, 0
-        return getSettingBool(service_name + module), getSettingInt(service_name + 'priority_' + module, default=10)
+        active = getSettingBool(module) and getSettingBool(
+            service_name + module)
+        priority = getSettingInt(
+            service_name + 'priority_' + module, default=10)
+        return active, priority
 
     def _get_plugins(self):
         LW.log(['loading plugins'])
