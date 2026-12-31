@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-20 11:26+0000\n"
+"PO-Revision-Date: 2026-12-31 20:50+0000\n"
 "Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
 "Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/es_es/>\n"
 "Language: es_es\n"
@@ -36,7 +36,7 @@ msgstr "Almacenamiento"
 
 msgctxt "#32002"
 msgid "Services"
-msgstr ""
+msgstr "Servicios"
 
 msgctxt "#32003"
 msgid "Album Info"
@@ -44,7 +44,7 @@ msgstr "Información Álbum"
 
 msgctxt "#32004"
 msgid "Artist Info"
-msgstr ""
+msgstr "Información Artista"
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -54,11 +54,11 @@ msgstr "Avanzado"
 # Settings
 msgctxt "#32101"
 msgid "Download from fanart.tv"
-msgstr ""
+msgstr "Descargar desde fanart.tv"
 
 msgctxt "#32102"
 msgid "Download from theaudiodb.com"
-msgstr ""
+msgstr "Descargar desde theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -238,7 +238,7 @@ msgstr "Ignorar la canción que se está reproduciendo al cambiar la presentaci�
 
 msgctxt "#32148"
 msgid "Download from last.fm"
-msgstr ""
+msgstr "Descargar desde last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings

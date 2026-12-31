@@ -5,9 +5,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: XBMC Addons\n"
-"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-12-13 19:18+0000\n"
+"PO-Revision-Date: 2026-12-31 20:50+0000\n"
 "Last-Translator: Xean <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-scripts/script-artistslideshow/ca_es/>\n"
 "Language: ca_es\n"
@@ -19,11 +19,11 @@ msgstr ""
 
 msgctxt "Addon Summary"
 msgid "Download images and additional info of the currently playing artist"
-msgstr "Descàrrega imatges i informació addicional de l'artista que s'està reproduint"
+msgstr "Descarrega imatges i informació addicional de l'artista que s'està reproduint"
 
 msgctxt "Addon Description"
 msgid "Addon to download images and additional information from fanart.tv and theaudiodb.com of the currently playing artist. The images, along with local artists' images, and info can be used by the skin to create a slideshow for the artist being listened to."
-msgstr "Complement per descarregar imatges i informació addicional de fanart.tv i theaudiodb.com de l'artista que s'està reproduint. Les imatges, juntament amb les imatges locals d'artistes, i la informació, pot ser utilitzada per la pell per crear una presentació de diapositives per a l'artista que s'està escoltant."
+msgstr "Complement per descarregar imatges i informació addicional de fanart.tv i theaudiodb.com de l'artista que s'està reproduint. Les imatges, juntament amb les imatges locals d'artistes, i la informació, poden ser utilitzades per l'aparença per crear una presentació de diapositives per a l'artista que s'està escoltant."
 
 # Section Headings
 msgctxt "#32000"
@@ -36,7 +36,7 @@ msgstr "Emmagatzematge"
 
 msgctxt "#32002"
 msgid "Services"
-msgstr ""
+msgstr "Serveis"
 
 msgctxt "#32003"
 msgid "Album Info"
@@ -44,7 +44,7 @@ msgstr "Informació de l'àlbum"
 
 msgctxt "#32004"
 msgid "Artist Info"
-msgstr ""
+msgstr "Informació de l'artista"
 
 msgctxt "#32006"
 msgid "Advanced"
@@ -54,11 +54,11 @@ msgstr "Avançat"
 # Settings
 msgctxt "#32101"
 msgid "Download from fanart.tv"
-msgstr ""
+msgstr "Baixa des de fanart.tv"
 
 msgctxt "#32102"
 msgid "Download from theaudiodb.com"
-msgstr ""
+msgstr "Baixa des de theaudiodb.com"
 
 msgctxt "#32103"
 msgid "Download album info from the audiodb.com"
@@ -238,7 +238,7 @@ msgstr "Ignora la cançó que s'està reproduint en canviar la presentació de d
 
 msgctxt "#32148"
 msgid "Download from last.fm"
-msgstr ""
+msgstr "Baixa des de last.fm"
 
 # empty strings from id 32145 to 32199
 # Dialog headings
