@@ -532,7 +532,8 @@ class Main(xbmc.Player):
         raw_artists = pattern.split(data)
         artists = []
         for artist in raw_artists:
-            cleaned = artist.strip().strip('()[]{}').strip('. ')
+            cleaned = artist.strip().strip('()[]{}').strip()
+            cleaned = cleaned.lstrip('. ').strip()
             if cleaned:
                 subparts = [p.strip() for p in re.split(
                     r'\s+/\s+', cleaned) if p.strip()]
@@ -1136,8 +1137,7 @@ class Main(xbmc.Player):
         current_artists = []
         current_artist = self._get_infolabel(self.SKININFO['artist'])
         if current_artist:
-            current_artists = [
-                (current_artist, self._get_infolabel(self.SKININFO['mbid']))]
+            current_artists = [current_artist]
         if not current_artists:
             current_artists = self._get_current_artists()
         cached_artists = self.ALLARTISTS
