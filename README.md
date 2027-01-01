@@ -63,10 +63,19 @@ You also need to add the XML code below (or update what the skin already has) to
 ## Addon settings
 
 ### Slideshow
+**Show notification during image downloads:** (default False)<br />
+Show a Kodi notification indicating the status of image downloading.
+
+**Only show notification if there are images to download:** (default False)<br />
+If true, only shows the notification if there are new images to download.
+
+**Pause slideshow on playback pause:** (default False)<br />
+If true, when you pause playback, the slideshow will also pause.
+
 **Delay between slide transitions:** (default 10 seconds)<br />
 The time each slide will show on the screen.
 
-**Use override slideshow** (default false)<br />
+**Use override slideshow** (default False)<br />
 Tells Kodi to use this folder of images no matter what artist is playing. With this set no artist artwork will ever be downloaded.
 
 *Override slideshow folder:* (default none)<br />
@@ -102,7 +111,7 @@ two options: addon_data folder, custom location<br />
 *Custom location* use a location you define.<br />
 
 ### Services
-**Download from fanart.tv:** (default false)<br />
+**Download from fanart.tv:** (default False)<br />
 fanart.tv has very high quality (1080p) artwork.  To use this service, you must have the MusicBrainz Artist ID tag in your music files and have that scanned into your Kodi library.
 
 *Client API key* (default empty)<br />
@@ -111,8 +120,8 @@ fanart.tv provides the option for individual users to have an API key. For infor
 *Download all images regardless of resolution:* (default false)<br />
 Downloads images even if they are not in 16x9 aspect ratio.
 
-**Download from theaudiodb.com:** (default false)<br />
-theaudiodb.com has no more than three images per artist, and they are often duplicates of artwork from fanart.tv.  To use this service, you must have the MusicBrainz Artist ID tag in your music files and have that scanned into your Kodi library.
+**Download from theaudiodb.com:** (default False)<br />
+theaudiodb.com has no more than four images per artist, and they are often duplicates of artwork from fanart.tv.
 
 *Client API key* (default empty)<br />
 TheAudioDB.com provides a free API that is used by default. If you subscribe to TheAudioDB, you can put your own API key here, and ArtistSlideshow will use the newer v2 API.
@@ -120,7 +129,7 @@ TheAudioDB.com provides a free API that is used by default. If you subscribe to 
 *Download all images regardless of resolution:* (default false)<br />
 Downloads images even if they are not in 16x9 aspect ratio.
 
-**Download from Last.fm:** (default false)<br />
+**Download from Last.fm:** (default False)<br />
 Last.fm provides no images, just bios, similar artists, and discogrpahy.
 
 *Client API key* (default empty)<br />
