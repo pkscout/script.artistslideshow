@@ -1132,7 +1132,11 @@ class Main(xbmc.Player):
             return True
         if self.USEOVERRIDE:
             return False
-        current_artists = [self._get_infolabel(self.SKININFO['artist'])]
+        current_artists = []
+        current_artist = self._get_infolabel(self.SKININFO['artist'])
+        if current_artist:
+            current_artists = [
+                (current_artist, self._get_infolabel(self.SKININFO['mbid']))]
         if not current_artists:
             current_artists = self._get_current_artists()
         cached_artists = self.ALLARTISTS
