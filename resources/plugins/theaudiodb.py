@@ -173,6 +173,8 @@ class objectConfig(object):
                     'no mbid or tadbid found, using artist name to get information from theaudiodb')
                 return self.ARTISTSEARCHURLV2 + urllib.parse.quote(artist), {}
             else:
+                self.LOGLINES.append(
+                    'no mbid or tadbid found, no albums returned from theaudiodb')
                 return '', {}
         else:
             # use v1 free API endpoint
