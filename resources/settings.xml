@@ -222,12 +222,6 @@
 		</category>
 		<category id="services" label="32002" help="">
 			<group id="1">
-				<setting id="kodi" type="boolean" label="" help="">
-					<level>0</level>
-					<visible>false</visible>
-					<default>true</default>
-					<control type="toggle"/>
-				</setting>
 				<setting id="include_artistfanart" type="boolean" label="32114" help="">
 					<level>0</level>
 					<default>true</default>

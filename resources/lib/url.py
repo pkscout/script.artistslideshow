@@ -80,10 +80,6 @@ class URL(object):
             loglines.append('unknown error while downloading from ' + theurl)
             loglines.append(type(e).__name__)
             bad_r = True
-        except UnicodeError as e:
-            loglines.append('invalid character in the request to ' + theurl)
-            loglines.append(type(e).__name__)
-            bad_r = True
         if bad_r:
             return False, loglines, ''
         if urldata:
